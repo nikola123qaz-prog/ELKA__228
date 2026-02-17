@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELKA228 | Stream</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1a001a, #050005 70%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 25px;
+      overflow-x: hidden;
+    }
+
+    /* основной контейнер без рамки */
+    .container {
+      max-width: 950px;
+      width: 100%;
+      background: rgba(10, 0, 10, 0.55);
+      border-radius: 22px;
+      padding: 35px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    /* неоновые пятна */
+    .container::before {
+      content: "";
+      position: absolute;
+      top: -180px;
+      left: -180px;
+      width: 360px;
+      height: 360px;
+      background: rgba(255, 47, 214, 0.20);
+      filter: blur(70px);
+      border-radius: 50%;
+      z-index: 0;
+      animation: floatGlow 6s infinite alternate ease-in-out;
+    }
+
+    .container::after {
+      content: "";
+      position: absolute;
+      bottom: -200px;
+      right: -200px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 95, 240, 0.18);
+      filter: blur(75px);
+      border-radius: 50%;
+      z-index: 0;
+      animation: floatGlow 7s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatGlow {
+      from { transform: translateY(0px); }
+      to { transform: translateY(40px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+      animation: slideDown 1s ease forwards;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-25px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+
+    header h1 {
+      font-size: 70px;
+      color: #ff2fd6;
+      text-shadow: 0 0 18px #ff2fd6, 0 0 40px rgba(255,47,214,0.6);
+      letter-spacing: 3px;
+      animation: pulseText 2s infinite alternate;
+    }
+
+    @keyframes pulseText {
+      from { text-shadow: 0 0 10px #ff2fd6; }
+      to { text-shadow: 0 0 25px #ff2fd6, 0 0 50px rgba(255,47,214,0.8); }
+    }
+
+    /* окна с анимацией */
+    .card {
+      background: rgba(255, 47, 214, 0.08);
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 47, 214, 0.55);
+      box-shadow: 0 0 14px rgba(255, 47, 214, 0.35);
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(25px);
+      animation: cardIn 1s ease forwards;
+    }
+
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0px); }
+    }
+
+    /* задержки для окон */
+    .about { animation-delay: 0.4s; }
+    .links { animation-delay: 0.7s; }
+    .price { animation-delay: 1.0s; }
+
+    .card h2 {
+      color: #ff2fd6;
+      margin-bottom: 12px;
+      font-size: 28px;
+      text-shadow: 0 0 10px #ff2fd6;
+    }
+
+    .card p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #ffffffdd;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      border: 2px solid #ff2fd6;
+      background: rgba(255, 47, 214, 0.08);
+      transition: 0.25s;
+      box-shadow: 0 0 12px rgba(255, 47, 214, 0.45);
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: #ff2fd6;
+      color: black;
+      transform: scale(1.06);
+      box-shadow: 0 0 30px #ff2fd6;
+    }
+
+    .btn.donate {
+      border: 2px solid #ff5ff0;
+      background: rgba(255, 95, 240, 0.12);
+    }
+
+    .btn.donate:hover {
+      background: #ff5ff0;
+      color: black;
+      box-shadow: 0 0 35px #ff5ff0;
+    }
+
+    .price-list {
+      list-style: none;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #ffffffdd;
+    }
+
+    .price-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 47, 214, 0.18);
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #ffffffbb;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 15px;
+      color: #ffffffaa;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      animation-delay: 1.3s;
+    }
+
+    .footer span {
+      color: #ff2fd6;
+      font-weight: bold;
+      text-shadow: 0 0 8px #ff2fd6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>ELKA228</h1>
+    </header>
+
+    <div class="card about">
+      <h2>Обо мне</h2>
+      <p>
+        Сапчик! Я Элина, известная под псевдонимом <b>ELKA228</b> (Элька228).<br>
+        <b>19 y.o</b> 📍Москва<br><br>
+        Заходи на стримы — будь в потоке, заказывай задания и становись частью моего мира 😈💗
+      </p>
+    </div>
+
+    <div class="card links">
+      <h2>Ссылки</h2>
+
+      <div class="buttons">
+        <a class="btn" href="https://m.twitch.tv/elka228_228/home?tt_content=channel&tt_medium=mobile_web_share" target="_blank">
+          🎮 Twitch
+        </a>
+
+        <a class="btn" href="https://kick.com/elka228-228" target="_blank">
+          ⚡ Kick
+        </a>
+
+        <a class="btn" href="https://www.tiktok.com/@el_ka228?_r=1&_t=ZS-93zxu361kBu" target="_blank">
+          🎥 TikTok
+        </a>
+
+        <a class="btn" href="https://t.me/elkatwotwoeight" target="_blank">
+          ✈️ Telegram
+        </a>
+
+        <a class="btn" href="https://music.yandex.ru/artist/19787089?ref_id=A5DA7701-2CCA-4465-9073-EFB4F9FD4B78&utm_medium=copy_link" target="_blank">
+          🎵 Яндекс Музыка
+        </a>
+
+        <a class="btn" href="https://t.me/elkatwitch" target="_blank">
+          📢 ТГК Стримы
+        </a>
+
+        <a class="btn" href="https://www.tiktok.com/@el___ka2.0?_r=1&_t=ZS-93zyQzSS79B" target="_blank">
+          🔥 TikTok Стримы
+        </a>
+
+        <a class="btn donate" href="https://www.donationalerts.com/r/elka228_228_228" target="_blank">
+          💎 Донат (Kick)
+        </a>
+
+        <a class="btn donate" href="https://www.donationalerts.com/r/elka228_228" target="_blank">
+          💗 Донат (Twitch)
+        </a>
+      </div>
+    </div>
+
+    <div class="card price">
+      <h2>💸 Прайс стрима</h2>
+      <ul class="price-list">
+        <li>| 1 | Ваш трек — <b>50₽</b></li>
+        <li>| 2 | Оценка вашего трека — <b>200₽</b></li>
+        <li>| 3 | Яйцо об голову — <b>300₽</b></li>
+        <li>| 4 | Закрыться в холодильнике — <b>1000₽</b></li>
+        <li>| 5 | Посидеть на холодильнике — <b>300₽</b></li>
+        <li>| 6 | Шот алкоголя — <b>228₽</b></li>
+        <li>| 7 | Спорт (присед/пресс/отжимание) — <b>5₽</b></li>
+      </ul>
+
+      <div class="note">
+        ⚡ Донатите и указывайте что именно делать!
+      </div>
+    </div>
+
+    <div class="footer">
+      Сделано для <span>ELKA228</span>
+    </div>
+
+  </div>
+</body>
+</html>
